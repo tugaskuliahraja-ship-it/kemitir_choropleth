@@ -1,0 +1,465 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Banner Putih */
+.navbar {
+  height: 62px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1100;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Identitas Logo Undip & Teknik Geodesi */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.brand-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+}
+
+/* Navigasi Tab */
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tab-btn:hover {
+  background: #f1f5f9;
+}
+
+.tab-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Pencarian & Tombol Dropdown */
+.search-box input {
+  width: 220px;
+  padding: 8px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  transition: 0.15s;
+}
+
+.search-box input:focus {
+  border-color: #2563eb;
+}
+
+.dropdown-wrapper {
+  position: relative;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.icon-btn:hover, .icon-btn.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.dropdown-card {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 265px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  z-index: 1200;
+}
+
+.popover-heading {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #0f172a;
+  margin-bottom: 9px;
+  cursor: pointer;
+}
+
+.control-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.control-item.disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.popover-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 12px 0;
+}
+
+.basemap-active {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.radio-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 4px solid #2563eb;
+  background: #ffffff;
+}
+
+/* Legenda List */
+.legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.25);
+}
+
+.house-legend-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+/* Views & Map */
+.view-section {
+  flex: 1;
+  position: relative;
+  height: calc(100vh - 62px);
+  overflow-y: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Pindahkan tombol zoom (+/-) ke kanan atas */
+.leaflet-top.leaflet-left {
+  left: auto;
+  right: 16px;
+  top: 12px;
+}
+
+/* Label Permanen Tiap RT di Atas Poligon */
+.rt-permanent-label {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 2px 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.rt-permanent-label::before {
+  display: none;
+}
+
+/* Marker Ikon Rumah pada Peta */
+.house-marker-icon {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  transition: transform 0.15s ease;
+}
+
+.house-marker-icon:hover {
+  transform: scale(1.25);
+}
+
+/* Halaman Overview */
+.overview-container {
+  max-width: 920px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.hero-card, .info-card {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+}
+
+.hero-card h1 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+
+.hero-card p {
+  color: #475569;
+  margin-bottom: 18px;
+  line-height: 1.6;
+  font-size: 14.5px;
+}
+
+.primary-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.primary-btn:hover {
+  background: #1d4ed8;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.stat-val {
+  font-size: 16.5px;
+  color: #0f172a;
+}
+
+.info-card h2 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.info-card ul {
+  padding-left: 18px;
+  line-height: 1.85;
+  color: #334155;
+  font-size: 14px;
+}
+
+/* Custom Popup Card */
+.custom-leaflet-popup .leaflet-popup-content-wrapper {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+  border: 1px solid #e2e8f0;
+}
+
+.custom-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: 280px !important;
+}
+
+.custom-leaflet-popup .leaflet-popup-tip {
+  background: #ffffff;
+}
+
+.custom-leaflet-popup a.leaflet-popup-close-button {
+  top: 12px;
+  right: 12px;
+  color: #64748b;
+  font-size: 20px;
+  width: 24px;
+  height: 24px;
+}
+
+.custom-leaflet-popup a.leaflet-popup-close-button:hover {
+  color: #0f172a;
+}
+
+.kemitir-popup {
+  padding: 16px 18px 18px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.kp-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 13px;
+}
+
+.kp-badge-dot {
+  width: 14px;
+  height: 36px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+}
+
+.kp-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.kp-subtitle {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.kp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.kp-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 10px 12px;
+}
+
+.kp-label {
+  display: block;
+  font-size: 11.5px;
+  color: #64748b;
+  margin-bottom: 3px;
+}
+
+.kp-value {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}

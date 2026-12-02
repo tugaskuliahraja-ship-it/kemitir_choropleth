@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Choropleth RT & RW - Desa Kemitir</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Banner Atas (Putih) -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="brand">
+        <img src="assets/Logo_Universitas_Diponegoro.png" alt="Logo Undip" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Teknik Geodesi</span>
+          <span class="brand-sub">Universitas Diponegoro</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn" data-target="overview-view">Overview</button>
+        <button class="tab-btn active" data-target="map-view">Peta</button>
+      </nav>
+    </div>
+
+    <div class="nav-right" id="map-nav-tools">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Cari RT (misal: RT 01)..." />
+      </div>
+
+      <!-- Tombol 1: Pilihan Layer & Basemap -->
+      <div class="dropdown-wrapper">
+        <button class="icon-btn" id="btn-layer-menu" title="Pilihan Layer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <div class="dropdown-card hidden" id="popover-layer">
+          <div class="popover-section">
+            <span class="popover-heading">LAYER DATA</span>
+            <label class="control-item">
+              <input type="checkbox" id="toggle-rt" checked />
+              <span>Choropleth Tingkat RT</span>
+            </label>
+            <label class="control-item">
+              <input type="checkbox" id="toggle-sampel" />
+              <span>Titik Sampel Rumah</span>
+            </label>
+            <label class="control-item disabled" title="Data tingkat RW belum tersedia">
+              <input type="checkbox" id="toggle-rw" disabled />
+              <span>Choropleth Tingkat RW <small>(Segera)</small></span>
+            </label>
+          </div>
+          <hr class="popover-divider" />
+          <div class="popover-section">
+            <span class="popover-heading">BASEMAP</span>
+            <div class="basemap-active">
+              <span class="radio-dot"></span>
+              <span>Satelit Esri (World Imagery)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol 2: Legenda Choropleth & Simbol Rumah -->
+      <div class="dropdown-wrapper">
+        <button class="icon-btn" id="btn-legend-menu" title="Legenda Peta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="4" height="10" rx="1"></rect>
+            <rect x="10" y="6" width="4" height="14" rx="1"></rect>
+            <rect x="16" y="13" width="4" height="7" rx="1"></rect>
+          </svg>
+        </button>
+
+        <div class="dropdown-card hidden" id="popover-legend">
+          <span class="popover-heading">KELAS INDEKS SOSIAL EKONOMI</span>
+          <ul class="legend-list">
+            <li><span class="swatch" style="background:#253494"></span>Sangat Tinggi</li>
+            <li><span class="swatch" style="background:#2c7fb8"></span>Tinggi</li>
+            <li><span class="swatch" style="background:#41b6c4"></span>Sedang</li>
+            <li><span class="swatch" style="background:#a1dab4"></span>Rendah</li>
+            <li><span class="swatch" style="background:#ffffcc"></span>Sangat Rendah</li>
+          </ul>
+          <hr class="popover-divider" />
+          <span class="popover-heading">SIMBOL SAMPEL</span>
+          <ul class="legend-list">
+            <li>
+              <span class="house-legend-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#ef4444" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/>
+                </svg>
+              </span>
+              Rumah Sampel Survei
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Halaman 1: Overview -->
+  <main id="overview-view" class="view-section hidden">
+    <div class="overview-container">
+      <div class="hero-card">
+        <h1>Peta Choropleth Kondisi Sosial Ekonomi Desa Kemitir</h1>
+        <p>Visualisasi spasial klasifikasi indeks sosial ekonomi masyarakat tingkat Rukun Tetangga (RT) dan Rukun Warga (RW) di Desa Kemitir, Kec. Sumowono, Kabupaten Semarang di atas citra satelit Esri.</p>
+        <button class="primary-btn" id="btn-to-map">Buka Peta Interaktif</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Lokasi Kajian</span>
+          <strong class="stat-val">Desa Kemitir</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Cakupan Wilayah</span>
+          <strong class="stat-val">14 RT / 8 RW</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Titik Sampel</span>
+          <strong class="stat-val">93 Rumah Tangga</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Klasifikasi</span>
+          <strong class="stat-val">5 Kelas (YlGnBu)</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>Panduan Penggunaan Peta</h2>
+        <ul>
+          <li><strong>Tampilan Awal:</strong> Peta menampilkan sebaran poligon hasil klasifikasi choropleth tingkat RT beserta label wilayahnya.</li>
+          <li><strong>Kontrol Layer (Ikon Garis Tiga di Kanan Atas):</strong> Gunakan menu ini untuk menyalakan atau mematikan layer <em>Choropleth RT</em> maupun <em>Titik Sampel Rumah</em>.</li>
+          <li><strong>Legenda Peta (Ikon Grafik di Kanan Atas):</strong> Menampilkan keterangan 5 kelas gradasi warna dan simbol rumah sampel.</li>
+          <li><strong>Informasi Wilayah:</strong> Klik pada salah satu poligon RT untuk melihat keterangan RT, RW, Jumlah KK, dan Kelas Indeks Sosial Ekonominya.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Halaman 2: Peta Full-Screen -->
+  <main id="map-view" class="view-section">
+    <div id="map"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
